@@ -35,6 +35,15 @@ import {
   compatibilityBadgeShortLabel,
 } from "@/lib/compatibilityUi";
 import { cn } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 const COLUMN_LABELS: Record<ImportColumnKey, string> = {
   url: "URL (required)",
@@ -293,23 +302,39 @@ export function Step2Channels() {
                               placeholder="Select channel"
                             />
                           </TableCell>
-                          <TableCell className="max-w-[220px] text-xs">
-                            <div className="flex flex-col gap-1.5">
+                          <TableCell className="text-xs">
+                            <div className="flex items-center gap-2">
                               <span
                                 className={cn(
-                                  "inline-flex w-fit rounded-full px-2 py-0.5 font-medium capitalize",
+                                  "inline-flex w-fit rounded-full px-2 py-0.5 font-medium capitalize whitespace-nowrap",
                                   badgeClass,
                                 )}
                               >
                                 {badgeLabel}
                               </span>
                               {compat && (
-                                <details className="text-[11px]">
-                                  <summary className="cursor-pointer font-medium text-primary">Why?</summary>
-                                  <div className="mt-1 rounded border border-border bg-muted/30 p-2">
-                                    <RuleEvaluationContent evaluation={compat.evaluation} />
-                                  </div>
-                                </details>
+                                <Dialog>
+                                  <DialogTrigger asChild onClick={(e) => e.stopPropagation()}>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-6 px-2 text-[11px] text-primary hover:text-primary"
+                                    >
+                                      Why?
+                                    </Button>
+                                  </DialogTrigger>
+                                  <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
+                                    <DialogHeader>
+                                      <DialogTitle>GA4 Rule Evaluation</DialogTitle>
+                                      <DialogDescription className="font-mono text-[11px] truncate">
+                                        {r.originalUrl}
+                                      </DialogDescription>
+                                    </DialogHeader>
+                                    <div className="mt-2">
+                                      <RuleEvaluationContent evaluation={compat.evaluation} />
+                                    </div>
+                                  </DialogContent>
+                                </Dialog>
                               )}
                             </div>
                           </TableCell>
